@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Katie</title>
+<meta name="description" content="A birthday card for Katie">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<style>
+@font-face{font-family:"Great Vibes";src:url(GreatVibes-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(PlayfairDisplay.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(PlayfairDisplay-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+:root{
+  --pine:#1F4D3A; --pine-deep:#123224; --cream:#FBF6EC; --paper:#F3EAD8;
+  --berry:#A8323E; --berry-deep:#7E2430; --gold:#C9A24A; --ink:#2B2A26;
+  --script:"Great Vibes","Brush Script MT","Segoe Script",cursive;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --pine:#1A4434; --pine-deep:#0E271C; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --pine:#1A4434; --pine-deep:#0E271C; color-scheme:dark; }
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+html,body{margin:0}
+body{
+  height:100%; overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 35%, var(--pine) 0%, var(--pine-deep) 100%);
+  color:var(--cream); font-family:var(--serif);
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+.stage{position:relative;width:min(88vw,380px);display:flex;flex-direction:column;align-items:center;gap:28px;z-index:1}
+.for{font-family:var(--script);color:var(--gold);font-size:clamp(52px,15vw,72px);line-height:1;margin:0;text-align:center;
+  text-shadow:0 2px 18px rgba(0,0,0,.25)}
+
+/* envelope */
+.env{position:relative;width:100%;aspect-ratio:7/5;perspective:1200px;cursor:pointer;border:0;background:none;padding:0}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:6px}
+.back,.front,.flap{position:absolute;left:0;right:0}
+.back{inset:0;background:#E9DCC2;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.front{inset:0;border-radius:6px;overflow:hidden;z-index:3;pointer-events:none}
+.front{filter:drop-shadow(0 -2px 3px rgba(60,40,10,.18))}
+.front::before{content:"";position:absolute;inset:0;background:var(--cream);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.front i{position:absolute;inset:0;border:1.5px solid var(--gold);border-radius:6px;opacity:.5}
+.flap{top:0;height:58%;z-index:4;transform-origin:top center;transition:transform .7s cubic-bezier(.6,.05,.3,1),z-index 0s .35s;
+  transform-style:preserve-3d}
+.flap{filter:drop-shadow(0 4px 5px rgba(60,40,10,.22))}
+.flap::before{content:"";position:absolute;inset:0;background:#F7F0E1;clip-path:polygon(0 0,100% 0,50% 100%)}
+.flap::after{content:"";position:absolute;inset:6px 10px auto;height:calc(100% - 14px);
+  background:linear-gradient(var(--gold),#B58C38);clip-path:polygon(0 0,100% 0,50% 100%);opacity:.9;transform:translateZ(-1px)}
+.peek{position:absolute;left:8%;right:8%;top:12%;bottom:6%;z-index:2;background:var(--cream);border-radius:4px;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:6%;
+  font-family:var(--script);color:var(--pine);font-size:clamp(22px,6vw,30px);transition:transform .7s cubic-bezier(.3,.7,.2,1) .35s}
+.seal{position:absolute;left:50%;top:58%;z-index:5;width:68px;height:68px;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#C2404D,var(--berry) 55%,var(--berry-deep));
+  box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 0 0 5px rgba(0,0,0,.08);
+  display:grid;place-items:center;font-family:var(--script);font-size:40px;color:#F6D9A0;padding-top:4px;
+  transition:opacity .3s, transform .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.env.open .peek{transform:translateY(-55%)}
+
+.cta{font:500 17px/1 var(--serif);letter-spacing:.02em;color:var(--pine-deep);background:var(--gold);border:0;
+  padding:15px 30px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.cta:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.cta[disabled]{opacity:.6;cursor:default}
+.hint{margin:-14px 0 0;font:italic 400 14px/1.4 var(--serif);color:rgba(251,246,236,.72)}
+
+/* player */
+.player{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);
+  background:var(--pine-deep);opacity:0;visibility:hidden;transition:opacity .6s ease .9s, visibility 0s 1.5s}
+.player.show{opacity:1;visibility:visible;transition:opacity .6s ease .9s, visibility 0s .9s}
+.frame{position:relative;height:100%;max-width:100%;aspect-ratio:9/16;max-height:calc(100vw * 16 / 9);
+  border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);background:var(--cream)}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.ctrls{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;opacity:0;transition:opacity .3s}
+.frame:hover .ctrls,.ctrls.on{opacity:1}
+.ctrls button{font:500 14px/1 var(--serif);color:var(--cream);background:rgba(18,50,36,.78);border:1px solid rgba(201,162,74,.6);
+  padding:11px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ctrls button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.again{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22%;
+  background:linear-gradient(transparent 40%,rgba(18,50,36,.55))}
+.again.on{display:flex}
+.save{margin-top:16px;font:italic 400 16px/1 var(--serif);color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+.save:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion: reduce){
+  .flap,.peek,.seal,.player{transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage">
+  <h1 class="for">For Katie</h1>
+  <button class="env" id="env" aria-label="Open your birthday card">
+    <span class="back"></span>
+    <span class="peek" aria-hidden="true">Happy Birthday</span>
+    <span class="front"><i></i></span>
+    <span class="flap"></span>
+    <span class="seal" aria-hidden="true">K</span>
+  </button>
+  <button class="cta" id="cta">Open your card</button>
+  <p class="hint">Turn your sound on</p>
+</main>
+
+<section class="player" id="player" aria-label="Birthday card video">
+  <div class="frame" id="frame">
+    <video id="vid" playsinline preload="auto" poster="poster.jpg" src="card.mp4"></video>
+    <div class="again" id="again"><button class="cta" id="replay">Watch again</button><a class="save" href="Happy_Birthday_Katie.mp4" download>Save the video</a></div>
+    <div class="ctrls" id="ctrls">
+      <button id="pp">Pause</button>
+      <button id="mute">Sound off</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const vid=document.getElementById('vid'), env=document.getElementById('env'), cta=document.getElementById('cta');
+  const player=document.getElementById('player'), again=document.getElementById('again'), ctrls=document.getElementById('ctrls');
+  const pp=document.getElementById('pp'), mute=document.getElementById('mute');
+  vid.addEventListener('error',()=>{ cta.textContent='Card could not load. Reload the page.'; cta.disabled=true; });
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let opened=false;
+  function open(){
+    if(opened) return; opened=true;
+    vid.muted=false;
+    const p=vid.play(); // started inside the tap so sound is allowed
+    if(p&&p.catch) p.catch(e=>{ if(!e||e.name!=='NotAllowedError') return; vid.muted=true; mute.textContent='Sound on'; vid.play().catch(()=>{}); });
+    vid.pause(); vid.currentTime=0;
+    env.classList.add('open'); cta.disabled=true;
+    player.classList.add('show');
+    setTimeout(()=>{ vid.play().catch(()=>{}); }, reduce?0:1400);
+    flash();
+  }
+  env.addEventListener('click',open); cta.addEventListener('click',open);
+
+  let t; function flash(){ ctrls.classList.add('on'); clearTimeout(t); t=setTimeout(()=>ctrls.classList.remove('on'),2200); }
+  document.getElementById('frame').addEventListener('click',e=>{ if(e.target===vid) flash(); });
+  pp.addEventListener('click',()=>{ vid.paused?vid.play():vid.pause(); flash(); });
+  vid.addEventListener('play',()=>{pp.textContent='Pause'; again.classList.remove('on');});
+  vid.addEventListener('pause',()=>{pp.textContent='Play';});
+  mute.addEventListener('click',()=>{ vid.muted=!vid.muted; mute.textContent=vid.muted?'Sound on':'Sound off'; flash(); });
+  vid.addEventListener('ended',()=>again.classList.add('on'));
+  document.getElementById('replay').addEventListener('click',()=>{ vid.currentTime=0; vid.play(); });
+
+  // gentle falling gold flecks behind the envelope
+  const c=document.getElementById('sky'), x=c.getContext('2d'); let W,H,dpr;
+  function size(){ dpr=Math.min(devicePixelRatio||1,2); W=c.width=innerWidth*dpr; H=c.height=innerHeight*dpr; }
+  size(); addEventListener('resize',size);
+  const cols=['#C9A24A','#C9A24A','#E3C77E','#A8323E'];
+  const ps=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.0006+Math.random()*.0012,p:Math.random()*6.3,c:cols[Math.random()*4|0]}));
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const p of ps){ p.y+=p.v; if(p.y>1.02){p.y=-.02;p.x=Math.random();} p.p+=.01;
+      x.globalAlpha=.75; x.fillStyle=p.c; x.beginPath(); x.arc((p.x+Math.sin(p.p)*.015)*W,p.y*H,p.r*dpr,0,6.3); x.fill(); }
+    if(!document.hidden) requestAnimationFrame(draw); else setTimeout(()=>requestAnimationFrame(draw),500);
+  }
+  if(!reduce) draw();
+})();
+</script>
+</body>
+</html>
